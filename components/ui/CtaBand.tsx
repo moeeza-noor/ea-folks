@@ -1,41 +1,31 @@
-import { Mail, Phone } from "lucide-react";
 import { Container } from "./Container";
 import { Button } from "./Button";
 import { site } from "@/lib/site";
 
 export function CtaBand({
-  title = "Let's bring your enterprise architecture into alignment.",
-  text = "Whether you are establishing an Enterprise Architecture practice, assessing your current landscape or planning a large-scale transformation, let's discuss how EA-Folks can support your objectives.",
+  title = "Let’s bring your architecture into alignment.",
+  text = "Establishing an EA practice, assessing your landscape or planning a large transformation — start with a conversation.",
 }: {
   title?: string;
   text?: string;
 }) {
   return (
-    <section className="on-dark relative overflow-hidden bg-ink-900 text-white" aria-label="Start a conversation">
-      <div aria-hidden className="blueprint-grid absolute inset-0" />
-      <Container className="relative grid gap-10 py-20 sm:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-        <div>
-          <p className="eyebrow text-signal-400">Start a conversation</p>
-          <h2 className="mt-4 text-[2rem] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[2.7rem]">{title}</h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-300">{text}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/contact" variant="signal">
-              Discuss Your Architecture
+    <section className="bg-white px-3 pb-3 sm:px-4 sm:pb-4" aria-label="Start a conversation">
+      <div className="relative overflow-hidden rounded-[32px] bg-night text-white">
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(50%_80%_at_80%_0%,rgba(26,111,224,0.35),transparent_70%),radial-gradient(40%_60%_at_10%_100%,rgba(110,231,200,0.12),transparent_70%)]" />
+        <Container className="relative py-24 text-center sm:py-32">
+          <h2 className="display-lg mx-auto max-w-4xl">{title}</h2>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/60">{text}</p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Button href="/contact" variant="light">
+              Discuss your architecture
+            </Button>
+            <Button href={`mailto:${site.email}`} variant="ghost-dark">
+              {site.email}
             </Button>
           </div>
-        </div>
-        <div className="space-y-3 border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-          <a href={`mailto:${site.email}`} className="flex items-center gap-3 text-ink-200 hover:text-white">
-            <Mail aria-hidden className="h-4 w-4 text-signal-400" /> {site.email}
-          </a>
-          <a href={site.phoneHref} className="flex items-center gap-3 text-ink-200 hover:text-white">
-            <Phone aria-hidden className="h-4 w-4 text-signal-400" /> {site.phoneDisplay}
-          </a>
-          <p className="pl-7 text-sm text-ink-400">
-            {site.location.city}, {site.location.country}
-          </p>
-        </div>
-      </Container>
+        </Container>
+      </div>
     </section>
   );
 }
