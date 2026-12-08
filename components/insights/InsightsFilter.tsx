@@ -21,8 +21,8 @@ export function InsightsFilter({ categories, children }: { categories: string[];
               disabled={disabled}
               aria-pressed={cat === c}
               onClick={() => setCat(c)}
-              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-                cat === c ? "border-ink-900 bg-ink-900 text-white" : "border-line bg-white text-slate hover:border-ink-900/40 hover:text-ink-900"
+              className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
+                cat === c ? "bg-ink text-white" : "text-mute hover:bg-mist hover:text-ink"
               }`}
             >
               {c}
@@ -33,7 +33,7 @@ export function InsightsFilter({ categories, children }: { categories: string[];
       <p className="sr-only" aria-live="polite">
         {visible.length} article{visible.length === 1 ? "" : "s"} shown
       </p>
-      <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{visible}</div>
+      <div className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">{visible}</div>
     </div>
   );
 }
