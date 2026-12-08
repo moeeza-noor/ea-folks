@@ -68,45 +68,38 @@ export default async function ArticlePage({ params }: Props) {
         />
       )}
       <article>
-        <header className="on-dark relative overflow-hidden bg-ink-950 text-white">
-          <div aria-hidden className="blueprint-grid absolute inset-0" />
-          <Container className="relative pb-14 pt-32 sm:pt-40">
+        <header className="bg-white">
+          <Container className="pb-12 pt-36 sm:pt-44">
             <div className="mx-auto max-w-3xl">
-              <Link href="/insights" className="inline-flex items-center gap-2 text-sm text-ink-300 hover:text-white">
-                <ArrowLeft aria-hidden className="h-4 w-4" /> All insights
+              <Link href="/insights" className="inline-flex items-center gap-1.5 text-sm text-mute hover:text-ink">
+                <ArrowLeft aria-hidden className="h-4 w-4" /> Insights
               </Link>
-              <p className="eyebrow mt-8 flex flex-wrap items-center gap-3 text-signal-400">
+              <p className="kicker mt-10">
                 {a.category}
-                {a.status === "sample" && <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-amber-400">Sample article</span>}
+                {a.status === "sample" && <span className="ml-2 font-normal text-mute">· Sample article</span>}
               </p>
-              <h1 className="mt-4 text-[2.2rem] font-semibold leading-[1.1] tracking-[-0.025em] sm:text-[3rem]">{a.title}</h1>
-              <p className="mt-5 text-lg leading-relaxed text-ink-300">{a.description}</p>
-              <p className="mt-6 text-sm text-ink-400">
+              <h1 className="display-lg mt-4">{a.title}</h1>
+              <p className="lede mt-6">{a.description}</p>
+              <p className="mt-8 text-sm text-mute">
                 {a.author} · <time dateTime={a.date}>{formatDate(a.date)}</time> · {readingTime(a)} min read
               </p>
             </div>
           </Container>
         </header>
-        <div className="bg-white py-14 sm:py-20">
-          <Container>
-            <div className="prose-ea mx-auto max-w-[44rem] text-[1.06rem]">
-              {a.status === "sample" && (
-                <p className="rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-ink-800!">
-                  This is sample content created to demonstrate the article layout. It is not a published EA-Folks article.
-                </p>
-              )}
-              {a.body.map(renderBlock)}
-            </div>
-          </Container>
-        </div>
+        <Container className="pb-24">
+          <div className="prose-ea mx-auto max-w-3xl border-t border-hair pt-12">
+            {a.status === "sample" && <p className="rounded-2xl bg-mist px-5 py-4 text-sm!">Sample content created to demonstrate the layout — not a published EA-Folks article.</p>}
+            {a.body.map(renderBlock)}
+          </div>
+        </Container>
       </article>
       {related.length > 0 && (
-        <section className="bg-paper py-16" aria-labelledby="related-title">
+        <section className="bg-white pb-24" aria-labelledby="related-title">
           <Container>
-            <h2 id="related-title" className="text-2xl font-semibold text-ink-900">
+            <h2 id="related-title" className="display-md">
               More insights
             </h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <div className="mt-10 grid gap-3 md:grid-cols-2">
               {related.map((r) => (
                 <InsightCard key={r.slug} article={r} />
               ))}

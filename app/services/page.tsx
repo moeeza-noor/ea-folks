@@ -14,94 +14,91 @@ export const metadata = pageMeta({
   path: "/services",
 });
 
+const interest: Record<string, string> = {
+  "ea-strategy": "Enterprise Architecture Strategy",
+  "ea-practice": "EA Practice Establishment",
+  "current-state": "Current-State Assessment",
+  "target-state": "Target-State Architecture & Roadmap",
+  apm: "Application Portfolio Rationalization",
+  advisory: "Technology & IT Advisory",
+  governance: "Architecture Governance & Assurance",
+};
+
 export default function ServicesPage() {
   return (
     <>
       <PageHero
         eyebrow="Services"
-        title="Enterprise Architecture services, from vision to governance."
-        intro="Seven connected services. Organizations engage us for one, or combine several across a transformation — always with just-enough, just-in-time artifacts."
+        title="From vision to governance."
+        intro="Seven connected services. Engage us for one, or combine several across a transformation."
       >
-        <nav aria-label="Services on this page" className="mt-10">
-          <ul className="flex flex-wrap gap-2">
-            {services.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-sm text-ink-200 hover:border-signal-400 hover:text-white">
-                  <span className="font-mono text-[0.66rem] text-ink-400">{s.number}</span> {s.short}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Services on this page" className="mt-10 flex flex-wrap gap-2">
+          {services.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className="rounded-full bg-mist px-4 py-2 text-sm text-ink-2 transition-colors hover:bg-mist-2 hover:text-ink">
+              {s.short}
+            </a>
+          ))}
         </nav>
       </PageHero>
 
-      <div className="bg-paper">
-        {services.map((s, i) => (
-          <section key={s.id} id={s.id} className={`py-20 sm:py-24 ${i % 2 ? "bg-white" : "bg-paper"}`} aria-labelledby={`${s.id}-title`}>
-            <Container>
-              <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-                <div className={i % 2 ? "lg:order-2" : ""}>
-                  <p className="eyebrow flex items-center gap-3 text-brand-600">
-                    <span className="text-ink-400">{s.number}</span>
-                    <span aria-hidden className="h-px w-8 bg-brand-600/40" />
-                    Service
-                  </p>
-                  <h2 id={`${s.id}-title`} className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-ink-900 sm:text-[2.4rem]">
-                    {s.name}
-                  </h2>
-                  <p className="mt-4 text-lg text-ink-800">{s.lead}</p>
-                  <p className="mt-4 leading-relaxed text-slate">{s.description}</p>
-                  <p className="mt-6 rounded-xl border border-line bg-white p-4 text-sm text-slate">
-                    <span className="font-medium text-ink-900">When to engage: </span>
+      {services.map((s) => (
+        <section key={s.id} id={s.id} className="bg-white py-20 sm:py-28" aria-labelledby={`${s.id}-title`}>
+          <Container>
+            <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+              <div>
+                <p className="text-sm tabular-nums text-mute">{s.number}</p>
+                <h2 id={`${s.id}-title`} className="display-md mt-2">
+                  {s.name}
+                </h2>
+                <p className="lede mt-6">{s.description}</p>
+                <dl className="mt-10 grid gap-8 sm:grid-cols-2">
+                  <div>
+                    <dt className="font-medium">Scope</dt>
+                    <dd className="mt-3 space-y-1.5 text-mute">
+                      {s.includes.map((x) => (
+                        <p key={x}>{x}</p>
+                      ))}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium">Deliverables</dt>
+                    <dd className="mt-3 space-y-1.5 text-mute">
+                      {s.deliverables.map((x) => (
+                        <p key={x}>{x}</p>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
+                <Link href={`/contact?interest=${encodeURIComponent(interest[s.id] || "")}`} className="mt-10 inline-flex text-sm font-medium text-accent hover:underline">
+                  Discuss this service →
+                </Link>
+              </div>
+              <Reveal>
+                <div className="overflow-hidden rounded-[28px] bg-night p-8 sm:p-10">
+                  <ServiceVisual kind={s.visual} />
+                </div>
+                <div className="card mt-3 p-8">
+                  <p className="font-medium">Outcomes</p>
+                  <ul className="mt-4 space-y-3 text-ink-2">
+                    {s.outcomes.map((o) => (
+                      <li key={o} className="flex gap-3">
+                        <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                        {o}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-6 border-t border-hair pt-5 text-sm text-mute">
+                    <span className="text-ink">When to engage — </span>
                     {s.whenToEngage}
                   </p>
-                  <Link
-                    href={`/contact?interest=${encodeURIComponent(
-                      {
-                        "ea-strategy": "Enterprise Architecture Strategy",
-                        "ea-practice": "EA Practice Establishment",
-                        "current-state": "Current-State Assessment",
-                        "target-state": "Target-State Architecture & Roadmap",
-                        apm: "Application Portfolio Rationalization",
-                        advisory: "Technology & IT Advisory",
-                        governance: "Architecture Governance & Assurance",
-                      }[s.id] || "",
-                    )}`}
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand-700 hover:text-brand-600"
-                  >
-                    Discuss {s.short.toLowerCase().startsWith("ea") ? s.short : s.short.toLowerCase()} →
-                  </Link>
                 </div>
-                <Reveal className={i % 2 ? "lg:order-1" : ""}>
-                  <div className="on-dark overflow-hidden rounded-2xl border border-ink-800 bg-ink-900">
-                    <div className="blueprint-grid p-6 sm:p-8">
-                      <ServiceVisual kind={s.visual} />
-                    </div>
-                    <div className="grid gap-6 border-t border-white/10 p-6 sm:grid-cols-3 sm:p-8">
-                      {[
-                        ["Scope", s.includes],
-                        ["Deliverables", s.deliverables],
-                        ["Outcomes", s.outcomes],
-                      ].map(([t, items]) => (
-                        <div key={t as string}>
-                          <h3 className="eyebrow text-signal-400">{t as string}</h3>
-                          <ul className="mt-3 space-y-1.5 text-sm leading-snug text-ink-200">
-                            {(items as string[]).map((x) => (
-                              <li key={x}>{x}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </Reveal>
-              </div>
-            </Container>
-          </section>
-        ))}
-      </div>
+              </Reveal>
+            </div>
+          </Container>
+        </section>
+      ))}
 
-      <CtaBand title="Not sure which service fits?" text="Many engagements start with a short conversation about the decision you are facing. We'll help you scope the right level of architecture — no more than you need." />
+      <CtaBand title="Not sure which service fits?" text="Most engagements start with a short conversation about the decision you’re facing." />
     </>
   );
 }

@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero eyebrow="Privacy" title="Privacy notice" intro="How we handle the information you share with us through this website." />
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white pb-24">
         <Container>
           <div className="prose-ea mx-auto max-w-[44rem]">
             <h2>What we collect</h2>
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             <h2>Your choices</h2>
             <p>
               You can ask us to access, correct or delete the information you have sent us by emailing{" "}
-              <a href={`mailto:${site.email}`} className="text-brand-700 underline underline-offset-2">
+              <a href={`mailto:${site.email}`} className="text-accent underline underline-offset-2">
                 {site.email}
               </a>
               .

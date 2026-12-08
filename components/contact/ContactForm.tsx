@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
 const field =
-  "mt-1.5 w-full rounded-lg border bg-white px-3.5 py-3 text-[0.95rem] text-ink-900 placeholder:text-ink-400 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-400/40";
+  "mt-2 w-full rounded-xl border bg-white px-4 py-3.5 text-[0.95rem] text-ink placeholder:text-mute/70 transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/10";
 
 export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
   const startedAt = useRef<number>(0);
@@ -85,21 +85,21 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
 
   if (status.kind === "sent") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-2xl border border-brand-600/30 bg-white p-8">
-        <CircleCheck aria-hidden className="h-8 w-8 text-signal-700" />
-        <h3 className="mt-4 text-2xl font-semibold text-ink-900">Thank you — your enquiry has been sent.</h3>
-        <p className="mt-3 leading-relaxed text-slate">
+      <div ref={statusRef} tabIndex={-1} role="status" className="card p-10">
+        <CircleCheck aria-hidden className="h-8 w-8 text-accent" />
+        <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight">Thank you — your enquiry has been sent.</h3>
+        <p className="mt-3 leading-relaxed text-ink-2">
           It has been delivered to {site.email}. We&apos;ll respond to the email address you provided. If your matter is time-sensitive,
           you can also call {site.phoneDisplay}.
         </p>
-        <button type="button" onClick={() => setStatus({ kind: "idle" })} className="mt-6 text-sm font-medium text-brand-700 hover:text-brand-600">
+        <button type="button" onClick={() => setStatus({ kind: "idle" })} className="mt-6 text-sm font-medium text-accent hover:underline">
           Send another enquiry
         </button>
       </div>
     );
   }
 
-  const cls = (k: keyof FieldErrors) => `${field} ${errors[k] ? "border-red-500/70" : "border-line hover:border-ink-400"}`;
+  const cls = (k: keyof FieldErrors) => `${field} ${errors[k] ? "border-red-500/70" : "border-hair hover:border-mute/50"}`;
   const err = (k: keyof FieldErrors) =>
     errors[k] ? (
       <p id={`${k}-error`} className="mt-1.5 flex items-center gap-1.5 text-[0.82rem] text-red-700">
@@ -109,22 +109,22 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
   const aria = (k: keyof FieldErrors) => ({ "aria-invalid": Boolean(errors[k]), "aria-describedby": errors[k] ? `${k}-error` : undefined });
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative rounded-2xl border border-line bg-white p-6 sm:p-8" aria-labelledby="form-title">
-      <h2 id="form-title" className="text-xl font-semibold text-ink-900">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="card relative p-6 sm:p-10" aria-labelledby="form-title">
+      <h2 id="form-title" className="font-display text-2xl font-semibold tracking-tight">
         Consultation enquiry
       </h2>
-      <p className="mt-1 text-sm text-slate">All fields are required. We use these details only to respond to your enquiry.</p>
+      <p className="mt-2 text-sm text-mute">All fields are required. We use these details only to respond to your enquiry.</p>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm font-medium text-ink-900">
+          <label htmlFor="name" className="text-sm font-medium text-ink">
             Name
           </label>
           <input id="name" name="name" autoComplete="name" className={cls("name")} onBlur={() => validateField("name")} {...aria("name")} />
           {err("name")}
         </div>
         <div>
-          <label htmlFor="organization" className="text-sm font-medium text-ink-900">
+          <label htmlFor="organization" className="text-sm font-medium text-ink">
             Organization
           </label>
           <input
@@ -138,7 +138,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
           {err("organization")}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="email" className="text-sm font-medium text-ink-900">
+          <label htmlFor="email" className="text-sm font-medium text-ink">
             Business email
           </label>
           <input
@@ -156,10 +156,10 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
             {...aria("email")}
           />
           {err("email")}
-          {!errors.email && emailHint && <p className="mt-1.5 text-[0.82rem] text-amber-600">{emailHint}</p>}
+          {!errors.email && emailHint && <p className="mt-1.5 text-[0.82rem] text-mute">{emailHint}</p>}
         </div>
         <div>
-          <label htmlFor="industry" className="text-sm font-medium text-ink-900">
+          <label htmlFor="industry" className="text-sm font-medium text-ink">
             Industry
           </label>
           <select id="industry" name="industry" defaultValue="" className={cls("industry")} onChange={() => validateField("industry")} {...aria("industry")}>
@@ -173,7 +173,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
           {err("industry")}
         </div>
         <div>
-          <label htmlFor="interest" className="text-sm font-medium text-ink-900">
+          <label htmlFor="interest" className="text-sm font-medium text-ink">
             Area of interest
           </label>
           <select
@@ -194,7 +194,7 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
           {err("interest")}
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="message" className="text-sm font-medium text-ink-900">
+          <label htmlFor="message" className="text-sm font-medium text-ink">
             Brief description of requirements
           </label>
           <textarea
@@ -217,17 +217,17 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
         </div>
 
         <div className="sm:col-span-2">
-          <label className="flex items-start gap-3 text-sm text-slate">
+          <label className="flex items-start gap-3 text-sm text-ink-2">
             <input
               type="checkbox"
               name="consent"
-              className="mt-0.5 h-4 w-4 rounded border-line accent-brand-600"
+              className="mt-0.5 h-4 w-4 rounded border-hair accent-[#1a6fe0]"
               onChange={() => validateField("consent")}
               {...aria("consent")}
             />
             <span>
               I agree that EA-Folks may use these details to respond to my enquiry, as described in the{" "}
-              <a href="/privacy" className="text-brand-700 underline underline-offset-2">
+              <a href="/privacy" className="text-accent underline underline-offset-2">
                 privacy notice
               </a>
               .
@@ -255,12 +255,12 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
         <button
           type="submit"
           disabled={status.kind === "sending"}
-          className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 font-medium text-white transition-colors hover:bg-brand-700 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 font-medium text-white transition-colors hover:bg-ink/85 disabled:opacity-60"
         >
           {status.kind === "sending" ? <LoaderCircle aria-hidden className="h-4 w-4 animate-spin" /> : <Send aria-hidden className="h-4 w-4" />}
           {status.kind === "sending" ? "Sending…" : "Send enquiry"}
         </button>
-        <p className="text-xs text-ink-400">Sent over HTTPS · delivered via TLS-secured email</p>
+        <p className="text-xs text-mute">Encrypted in transit</p>
       </div>
     </form>
   );
