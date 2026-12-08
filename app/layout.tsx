@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/inter-tight";
-import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { Providers } from "@/components/ui/Providers";
 import { Header } from "@/components/navigation/Header";
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050c17",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, RotateCcw, Crosshair } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import { edges, layers, nodeById, nodes, scenario, views, type ViewId } from "@/data/explorer";
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -133,7 +133,6 @@ export function ArchitectureExplorer({ defaultMode = "view" }: { defaultMode?: "
 
   return (
     <div>
-      {/* Mode / view selector */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div role="tablist" aria-label="Architecture viewpoints" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
           {views.map((v) => {
@@ -145,11 +144,9 @@ export function ArchitectureExplorer({ defaultMode = "view" }: { defaultMode?: "
                 aria-selected={on}
                 aria-controls="explorer-panel"
                 onClick={() => setMode({ kind: "view", view: v.id })}
-                className={`shrink-0 rounded-full border px-3.5 py-2 text-sm transition-colors ${
-                  on ? "border-ink-900 bg-ink-900 text-white" : "border-line bg-white text-slate hover:border-ink-900/40 hover:text-ink-900"
-                }`}
+                className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors ${on ? "bg-ink text-white" : "text-mute hover:bg-mist hover:text-ink"}`}
               >
-                {v.label}
+                {v.label.replace(" view", "")}
               </button>
             );
           })}
@@ -159,18 +156,16 @@ export function ArchitectureExplorer({ defaultMode = "view" }: { defaultMode?: "
           aria-selected={inScenario}
           aria-controls="explorer-panel"
           onClick={() => setMode({ kind: "scenario", step: 0 })}
-          className={`inline-flex shrink-0 items-center gap-2 self-start rounded-full border px-4 py-2 text-sm font-medium transition-colors lg:self-auto ${
-            inScenario ? "border-brand-600 bg-brand-600 text-white" : "border-brand-600/40 bg-brand-50 text-brand-700 hover:bg-brand-100"
+          className={`inline-flex shrink-0 items-center gap-2 self-start rounded-full px-4 py-2 text-sm font-medium transition-colors lg:self-auto ${
+            inScenario ? "bg-accent text-white" : "bg-accent-soft text-accent hover:bg-accent/15"
           }`}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${inScenario ? "bg-signal-400" : "bg-brand-600"}`} />
-          Illustrative scenario: digital onboarding
+          Example: a bank’s digital onboarding
         </button>
       </div>
 
-      <div className="mt-5 grid gap-5 xl:grid-cols-[1fr_350px]">
-        {/* Diagram */}
-        <div className="paper-grid relative overflow-hidden rounded-2xl border border-line bg-white p-3 sm:p-5">
+      <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_340px] xl:gap-10">
+        <div className="card relative p-4 sm:p-8">
           <div ref={wrap} className="relative">
             <svg aria-hidden className="pointer-events-none absolute inset-0 overflow-visible" width={size.w} height={size.h}>
               {lines.map((l) => {
@@ -180,30 +175,26 @@ export function ArchitectureExplorer({ defaultMode = "view" }: { defaultMode?: "
                     key={l.key}
                     d={l.d}
                     fill="none"
-                    className={`transition-[stroke,stroke-opacity,stroke-width] duration-500 ${s === "strong" && (inScenario || mode.kind === "node") && !reduce ? "dash-flow" : ""}`}
-                    stroke={s === "strong" ? (inScenario ? "#0b7a70" : "#055c9d") : s === "soft" ? "#3d93d8" : "#c9d5e3"}
-                    strokeOpacity={s === "strong" ? 0.95 : s === "soft" ? 0.55 : 0.35}
-                    strokeWidth={s === "strong" ? 1.8 : 1.1}
+                    className={`transition-[stroke,stroke-opacity] duration-500 ${s === "strong" && (inScenario || mode.kind === "node") && !reduce ? "dash-flow" : ""}`}
+                    stroke={s === "dim" ? "#c9ccd4" : "#1a6fe0"}
+                    strokeOpacity={s === "strong" ? 0.9 : s === "soft" ? 0.35 : 0.35}
+                    strokeWidth={s === "strong" ? 1.6 : 1}
                   />
                 );
               })}
             </svg>
 
-            <ol className="relative space-y-4 sm:space-y-5">
+            <ol className="relative space-y-5 sm:space-y-6">
               {layers.map((layer) => {
                 const layerNodes = nodes.filter((n) => n.layer === layer.id);
-                const layerLive = layerNodes.some((n) => nodeState(n.id) !== "dim");
+                const live = layerNodes.some((n) => nodeState(n.id) !== "dim");
                 return (
-                  <li key={layer.id} className="grid gap-2 md:grid-cols-[132px_1fr] md:items-center md:gap-4">
-                    <div className={`flex items-baseline gap-2 transition-opacity duration-300 md:block ${layerLive ? "opacity-100" : "opacity-45"}`}>
-                      <span className="font-mono text-[0.66rem] tracking-[0.14em] text-ink-400">{layer.code}</span>
-                      <span className="font-display text-[0.86rem] font-semibold text-ink-900 md:mt-0.5 md:block">{layer.label}</span>
-                    </div>
+                  <li key={layer.id} className="grid gap-2 md:grid-cols-[120px_1fr] md:items-center md:gap-6">
+                    <span className={`text-sm transition-colors duration-300 ${live ? "text-ink" : "text-mute/60"}`}>{layer.label}</span>
                     <ul className="flex flex-wrap gap-2">
                       {layerNodes.map((n) => {
                         const s = nodeState(n.id);
                         const selected = mode.kind === "node" && mode.id === n.id;
-                        const current = inScenario && s === "strong";
                         return (
                           <li key={n.id}>
                             <button
@@ -214,26 +205,18 @@ export function ArchitectureExplorer({ defaultMode = "view" }: { defaultMode?: "
                               onClick={() => selectNode(n.id)}
                               aria-pressed={selected}
                               aria-label={`${n.label} (${n.kind}). Trace dependencies.`}
-                              className={`relative rounded-lg border px-2.5 py-1.5 text-left transition-all duration-300 sm:px-3 sm:py-2 ${
-                                selected
-                                  ? "border-ink-900 bg-ink-900 text-white shadow-lg"
-                                  : current
-                                    ? "border-signal-700 bg-ink-900 text-white shadow-[0_0_0_3px_rgb(95_225_209/0.35)]"
-                                    : s === "strong"
-                                      ? "border-brand-600 bg-brand-600 text-white shadow-[0_8px_20px_-12px_rgb(5_92_157/0.9)]"
-                                      : s === "soft"
-                                        ? "border-brand-400/60 bg-brand-50 text-ink-900"
-                                        : "border-line bg-white text-ink-400 opacity-70 hover:opacity-100"
+                              title={n.kind}
+                              className={`rounded-full px-3.5 py-2 text-[0.8rem] font-medium transition-all duration-300 sm:text-[0.85rem] ${
+                                selected || s === "strong"
+                                  ? inScenario
+                                    ? "bg-accent text-white shadow-[0_8px_20px_-8px_rgba(26,111,224,0.7)]"
+                                    : "bg-ink text-white shadow-[0_8px_20px_-10px_rgba(11,13,18,0.6)]"
+                                  : s === "soft"
+                                    ? "bg-white text-ink shadow-[0_1px_2px_rgba(10,20,40,0.08)]"
+                                    : "bg-white/50 text-ink/35 hover:text-ink"
                               }`}
                             >
-                              <span
-                                className={`block font-mono text-[0.56rem] uppercase tracking-[0.1em] ${
-                                  selected || current || s === "strong" ? "text-white/70" : "text-ink-400"
-                                }`}
-                              >
-                                {n.kind}
-                              </span>
-                              <span className="block text-[0.74rem] font-medium leading-tight sm:text-[0.8rem]">{n.label}</span>
+                              {n.label}
                             </button>
                           </li>
                         );
@@ -244,14 +227,10 @@ export function ArchitectureExplorer({ defaultMode = "view" }: { defaultMode?: "
               })}
             </ol>
           </div>
-          <p className="mt-5 flex items-center gap-2 border-t border-line pt-3 text-[0.78rem] text-slate">
-            <Crosshair aria-hidden className="h-3.5 w-3.5 text-brand-600" />
-            Select any component to trace what it depends on and what depends on it.
-          </p>
+          <p className="mt-8 text-sm text-mute">Tip: select any component to trace what it depends on — and what depends on it.</p>
         </div>
 
-        {/* Explanation panel */}
-        <div id="explorer-panel" role="tabpanel" aria-live="polite" className="rounded-2xl border border-line bg-white p-6">
+        <div id="explorer-panel" role="tabpanel" aria-live="polite" className="xl:pt-6">
           <AnimatePresence mode="wait">
             <motion.div
               key={JSON.stringify(mode)}
@@ -262,12 +241,7 @@ export function ArchitectureExplorer({ defaultMode = "view" }: { defaultMode?: "
             >
               {mode.kind === "view" && <ViewPanel id={mode.view} />}
               {mode.kind === "node" && <NodePanel id={mode.id} onClear={() => setMode({ kind: "view", view: mode.from })} />}
-              {mode.kind === "scenario" && (
-                <ScenarioPanel
-                  step={mode.step}
-                  onStep={(s) => setMode({ kind: "scenario", step: s })}
-                />
-              )}
+              {mode.kind === "scenario" && <ScenarioPanel step={mode.step} onStep={(s) => setMode({ kind: "scenario", step: s })} />}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -280,22 +254,10 @@ function ViewPanel({ id }: { id: ViewId }) {
   const v = views.find((x) => x.id === id)!;
   return (
     <div>
-      <p className="eyebrow text-brand-600">Viewpoint</p>
-      <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink-900">{v.label}</h3>
-      <p className="mt-1 text-sm text-ink-400">Stakeholders: {v.stakeholder}</p>
-      <p className="mt-4 text-[0.95rem] leading-relaxed text-slate">{v.description}</p>
-      <p className="eyebrow mt-6 text-ink-400">Concerns addressed</p>
-      <ul className="mt-2 flex flex-wrap gap-1.5">
-        {v.concerns.map((c) => (
-          <li key={c} className="rounded border border-line bg-paper px-2 py-1 text-[0.78rem] text-ink-800">
-            {c}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-6 border-l-2 border-brand-600 pl-4">
-        <p className="eyebrow text-ink-400">How decisions ripple</p>
-        <p className="mt-2 text-[0.92rem] leading-relaxed text-ink-800">{v.influence}</p>
-      </div>
+      <p className="text-sm text-mute">{v.stakeholder}</p>
+      <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight">{v.label}</h3>
+      <p className="mt-4 leading-relaxed text-ink-2">{v.description}</p>
+      <p className="mt-6 border-t border-hair pt-6 leading-relaxed text-ink">{v.influence}</p>
     </div>
   );
 }
@@ -304,34 +266,25 @@ function NodePanel({ id, onClear }: { id: string; onClear: () => void }) {
   const n = nodeById[id];
   const up = [...upstream(id)].map((x) => nodeById[x]);
   const down = [...downstream(id)].map((x) => nodeById[x]);
-  const layerLabel = (l: string) => layers.find((x) => x.id === l)!.label;
   const touched = new Set([...up, ...down].map((x) => x.layer));
   return (
     <div>
-      <p className="eyebrow text-brand-600">Impact trace</p>
-      <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink-900">{n.label}</h3>
-      <p className="mt-1 text-sm text-ink-400">
-        {n.kind} · {layerLabel(n.layer)} layer
-      </p>
-      <p className="mt-4 text-[0.95rem] leading-relaxed text-slate">
-        A change to this component touches <strong className="text-ink-900">{up.length + down.length} other components</strong> across{" "}
-        <strong className="text-ink-900">{touched.size} layers</strong>. This is the kind of impact analysis architecture makes visible
-        before a decision is taken.
-      </p>
+      <p className="text-sm text-mute">{n.kind}</p>
+      <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight">{n.label}</h3>
+      <p className="mt-6 font-display text-5xl font-semibold tracking-tight text-accent">{up.length + down.length}</p>
+      <p className="mt-1 text-ink-2">components affected across {touched.size} layers if this changes.</p>
       {up.length > 0 && (
-        <div className="mt-5">
-          <p className="eyebrow text-ink-400">Serves / is driven by ({up.length})</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-800">{up.map((x) => x.label).join(" · ")}</p>
-        </div>
+        <p className="mt-6 text-sm leading-relaxed text-mute">
+          <span className="text-ink">Serves</span> {up.map((x) => x.label).join(", ")}
+        </p>
       )}
       {down.length > 0 && (
-        <div className="mt-5">
-          <p className="eyebrow text-ink-400">Depends on / realized by ({down.length})</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-800">{down.map((x) => x.label).join(" · ")}</p>
-        </div>
+        <p className="mt-3 text-sm leading-relaxed text-mute">
+          <span className="text-ink">Depends on</span> {down.map((x) => x.label).join(", ")}
+        </p>
       )}
-      <button type="button" onClick={onClear} className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand-700 hover:text-brand-600">
-        <RotateCcw aria-hidden className="h-4 w-4" /> Clear trace
+      <button type="button" onClick={onClear} className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+        <RotateCcw aria-hidden className="h-3.5 w-3.5" /> Clear
       </button>
     </div>
   );
@@ -342,12 +295,8 @@ function ScenarioPanel({ step, onStep }: { step: number; onStep: (s: number) => 
   const last = scenario.steps.length - 1;
   return (
     <div>
-      <p className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-amber-600">
-        Illustrative scenario · not a client engagement
-      </p>
-      <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-ink-900">{scenario.title}</h3>
-
-      <ol className="mt-4 flex gap-1" aria-label="Scenario steps">
+      <p className="text-sm text-mute">Illustrative example · not a client engagement</p>
+      <ol className="mt-4 flex gap-1" aria-label="Steps">
         {scenario.steps.map((x, i) => (
           <li key={x.title} className="flex-1">
             <button
@@ -355,46 +304,42 @@ function ScenarioPanel({ step, onStep }: { step: number; onStep: (s: number) => 
               onClick={() => onStep(i)}
               aria-label={`Step ${i + 1}: ${x.title}`}
               aria-current={i === step ? "step" : undefined}
-              className={`block h-1.5 w-full rounded-full transition-colors ${i < step ? "bg-brand-400" : i === step ? "bg-signal-700" : "bg-line hover:bg-ink-200"}`}
+              className={`block h-1 w-full rounded-full transition-colors ${i <= step ? "bg-accent" : "bg-hair hover:bg-mute/40"}`}
             />
           </li>
         ))}
       </ol>
-
-      <p className="eyebrow mt-5 text-ink-400">
-        Step {step + 1} of {last + 1} · {layers.find((l) => l.id === s.layer)!.label}
+      <p className="mt-6 text-sm text-mute">
+        {step + 1} / {last + 1}
       </p>
-      <p className="mt-1.5 font-display text-xl font-semibold text-ink-900">{s.title}</p>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-slate">{s.text}</p>
-
-      <div className="mt-6 flex items-center justify-between">
+      <h3 className="mt-1 font-display text-2xl font-semibold tracking-tight">{s.title}</h3>
+      <p className="mt-4 leading-relaxed text-ink-2">{s.text}</p>
+      <div className="mt-8 flex items-center gap-2">
         <button
           type="button"
           onClick={() => onStep(Math.max(0, step - 1))}
           disabled={step === 0}
-          className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-sm text-ink-800 transition-colors hover:border-ink-900 disabled:opacity-40"
+          aria-label="Previous step"
+          className="rounded-full bg-mist p-2.5 text-ink transition-colors hover:bg-mist-2 disabled:opacity-40"
         >
-          <ArrowLeft aria-hidden className="h-4 w-4" /> Back
+          <ArrowLeft aria-hidden className="h-4 w-4" />
         </button>
-        {step < last ? (
-          <button
-            type="button"
-            onClick={() => onStep(step + 1)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700"
-          >
-            Next layer <ArrowRight aria-hidden className="h-4 w-4" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={() => onStep(0)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700"
-          >
-            <RotateCcw aria-hidden className="h-4 w-4" /> Restart
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => onStep(step < last ? step + 1 : 0)}
+          className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink/85"
+        >
+          {step < last ? (
+            <>
+              Next <ArrowRight aria-hidden className="h-4 w-4" />
+            </>
+          ) : (
+            <>
+              <RotateCcw aria-hidden className="h-4 w-4" /> Start again
+            </>
+          )}
+        </button>
       </div>
-      <p className="mt-5 text-xs leading-relaxed text-ink-400">{scenario.intro}</p>
     </div>
   );
 }
