@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   EA-Folks design system
+   Ink (midnight navy) · Paper (warm off-white) · Brand blue (from the logo)
+   · Signal teal (used sparingly, on dark only) · Amber (current-state / risk)
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink-950: #050c17;
+  --color-ink-900: #081526;
+  --color-ink-850: #0b1b30;
+  --color-ink-800: #0f2440;
+  --color-ink-700: #173253;
+  --color-ink-600: #24466e;
+  --color-ink-400: #6f86a3;
+  --color-ink-300: #9fb1c7;
+  --color-ink-200: #c9d5e3;
+
+  --color-brand-700: #044a7e;
+  --color-brand-600: #055c9d; /* logo blue */
+  --color-brand-500: #1673bd;
+  --color-brand-400: #3d93d8;
+  --color-brand-300: #7fbaea;
+  --color-brand-100: #e3eff9;
+  --color-brand-50: #f1f7fc;
+
+  --color-signal-400: #5fe1d1;
+  --color-signal-300: #9cefe4;
+  --color-signal-700: #0b7a70;
+
+  --color-amber-400: #e8b25f;
+  --color-amber-600: #a86a14;
+
+  --color-paper: #f6f5f1;
+  --color-paper-2: #eeece6;
+  --color-line: #dcd9d0;
+  --color-charcoal: #1d2229;
+  --color-slate: #4a5463;
+
+  --ease-architect: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-paper text-charcoal font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-brand-600); color: white; }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-signal-400); }
+}
+
+@layer components {
+  /* Fine architectural grid used as a blueprint backdrop */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  }
+  .paper-grid {
+    background-image:
+      linear-gradient(to right, rgb(5 92 157 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(5 92 157 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .eyebrow {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.18em];
+  }
+  .hairline { @apply border-line; }
+  .prose-ea p { @apply mb-5 leading-[1.75] text-slate; }
+  .prose-ea h2 { @apply mt-12 mb-4 text-2xl font-semibold tracking-tight text-ink-900; }
+  .prose-ea h3 { @apply mt-8 mb-3 text-lg font-semibold text-ink-900; }
+  .prose-ea ul { @apply mb-6 space-y-2 pl-0; }
+  .prose-ea li { @apply relative pl-6 leading-[1.7] text-slate; }
+  .prose-ea li::before {
+    content: "";
+    @apply absolute left-0 top-[0.7em] h-px w-3 bg-brand-500;
+  }
+  .prose-ea blockquote { @apply my-8 border-l-2 border-brand-500 pl-5 text-lg text-ink-800; }
+}
+
+
+/* Draw-on-scroll helper for SVG strokes (used where framer-motion isn't needed) */
+@keyframes dash-flow { to { stroke-dashoffset: -24; } }
+.dash-flow { stroke-dasharray: 4 8; animation: dash-flow 1.6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
