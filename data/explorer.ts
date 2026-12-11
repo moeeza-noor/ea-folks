@@ -1,5 +1,5 @@
 /* Content model for the Interactive Enterprise Architecture Explorer.
-   Layers → components → relationships. Views and the illustrative scenario
+   Layers → components → relationships. Views
    are expressed as selections over the same model, so the diagram stays one
    consistent architecture regardless of the perspective chosen. */
 
@@ -188,63 +188,5 @@ export const views: View[] = [
       "A single principle — for example ‘reuse before buy, buy before build’ — shapes hundreds of downstream decisions across applications and technology.",
   },
 ];
-
-export type ScenarioStep = { title: string; layer: LayerId; nodes: string[]; text: string };
-
-export const scenario: { title: string; intro: string; steps: ScenarioStep[] } = {
-  title: "A bank introduces digital customer onboarding",
-  intro:
-    "Illustrative scenario — not a client engagement. It shows how one business objective is traced through every architecture domain before a single system is procured.",
-  steps: [
-    {
-      title: "Strategic objective",
-      layer: "strategy",
-      nodes: ["s-growth", "s-digital", "s-compliance"],
-      text: "The bank wants to acquire retail customers through digital channels, without weakening its regulatory position. The objective is recorded with measurable outcomes before solutions are discussed.",
-    },
-    {
-      title: "Capabilities & processes",
-      layer: "business",
-      nodes: ["b-onboarding", "b-kyc", "b-account", "b-stream", "b-process"],
-      text: "Architecture identifies the capabilities involved — Customer Onboarding, Customer Due Diligence and Account Origination — and redesigns the Acquire-to-Activate value stream and its e-KYC process.",
-    },
-    {
-      title: "Customer information",
-      layer: "information",
-      nodes: ["d-customer", "d-kyc", "d-consent", "d-account"],
-      text: "Customer profile, KYC evidence, consent and account data are defined, with a single system of record for each and clear data ownership — avoiding yet another copy of the customer.",
-    },
-    {
-      title: "Onboarding applications",
-      layer: "application",
-      nodes: ["a-onboard", "a-idv"],
-      text: "A digital onboarding channel and an identity verification service are positioned in the portfolio — reusing existing services where they already exist instead of buying overlapping products.",
-    },
-    {
-      title: "Core banking integration",
-      layer: "application",
-      nodes: ["a-api", "a-core", "a-crm"],
-      text: "Accounts are opened in the core banking system through a governed API and integration layer, and the customer relationship is synchronized with CRM — no point-to-point shortcuts.",
-    },
-    {
-      title: "Infrastructure",
-      layer: "technology",
-      nodes: ["t-cloud", "t-platform", "t-network", "t-dc"],
-      text: "Hosting is decided by fitment analysis: digital front-ends on a hybrid cloud and container platform, the core remaining in primary and DR data centers, connected through secured networks.",
-    },
-    {
-      title: "Identity, security & compliance",
-      layer: "governance",
-      nodes: ["g-iam", "g-aml", "g-policy"],
-      text: "Identity and access management, AML and sanctions screening and regulatory requirements are designed in as controls — security by design rather than a late-stage audit finding.",
-    },
-    {
-      title: "Architecture governance",
-      layer: "governance",
-      nodes: ["g-arb", "g-principles", "g-risk", "t-standards"],
-      text: "The solution is reviewed by the architecture board against principles and standards; decisions are recorded and residual risks registered, so the next initiative builds on this one.",
-    },
-  ],
-};
 
 export const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n])) as Record<string, ArchNode>;

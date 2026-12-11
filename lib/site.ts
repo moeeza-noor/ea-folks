@@ -7,9 +7,8 @@ export const site = {
   description:
     "EA-Folks is a specialist Enterprise Architecture consulting and advisory firm in Islamabad, Pakistan, delivering practical, standards-based EA services to banks, telecommunications operators, communications service providers and government organizations.",
   founded: "2025",
-  email: "assad.saeed@ea-folks.com",
-  phoneDisplay: "+92 321 5173534",
-  phoneHref: "tel:+923215173534",
+  // Privacy: no personal phone numbers or email addresses are published on the site.
+  // Visitors reach EA-Folks through the enquiry form; delivery address is set server-side (CONTACT_TO).
   location: { city: "Islamabad", country: "Pakistan", countryCode: "PK" },
   founder: {
     name: "Assad Saeed",
@@ -31,7 +30,6 @@ export const nav: NavItem[] = [
     children: [
       { label: "Architecture domains", href: "/enterprise-architecture#domains", description: "Business, data, application, technology, security and governance — as one system." },
       { label: "Architecture explorer", href: "/enterprise-architecture#explorer", description: "Explore five architectural viewpoints and how decisions ripple across them." },
-      { label: "Illustrative scenario", href: "/enterprise-architecture#scenario", description: "How a bank's digital onboarding objective becomes architecture." },
       { label: "Standards we draw on", href: "/enterprise-architecture#standards", description: "TOGAF, Zachman, TM Forum, BIAN and OEAF — applied pragmatically." },
     ],
   },

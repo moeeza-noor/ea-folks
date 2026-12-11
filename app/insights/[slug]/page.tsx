@@ -88,7 +88,7 @@ export default async function ArticlePage({ params }: Props) {
         </header>
         <Container className="pb-24">
           <div className="prose-ea mx-auto max-w-3xl border-t border-hair pt-12">
-            {a.status === "sample" && <p className="rounded-2xl bg-mist px-5 py-4 text-sm!">Sample content created to demonstrate the layout — not a published EA-Folks article.</p>}
+            {a.status === "sample" && <p className="border-l-2 border-brand pl-4 text-sm!">Sample content created to demonstrate the layout — not a published EA-Folks article.</p>}
             {a.body.map(renderBlock)}
           </div>
         </Container>
@@ -99,7 +99,7 @@ export default async function ArticlePage({ params }: Props) {
             <h2 id="related-title" className="display-md">
               More insights
             </h2>
-            <div className="mt-10 grid gap-3 md:grid-cols-2">
+            <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
               {related.map((r) => (
                 <InsightCard key={r.slug} article={r} />
               ))}

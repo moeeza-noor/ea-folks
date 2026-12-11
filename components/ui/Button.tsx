@@ -14,7 +14,7 @@ const styles: Record<Variant, string> = {
 
 export function Button({ href, children, variant = "primary", className = "" }: { href: string; children: ReactNode; variant?: Variant; className?: string }) {
   const external = /^(https?:|mailto:|tel:)/.test(href);
-  const cls = `group inline-flex items-center justify-center gap-1.5 rounded-full text-[0.95rem] font-medium transition-colors duration-200 ${styles[variant]} ${className}`;
+  const cls = `group inline-flex items-center justify-center gap-2 rounded-lg text-[0.95rem] font-medium transition-[background-color,color,transform] duration-200 active:scale-[0.98] ${styles[variant]} ${className}`;
   const Icon = variant === "link" ? ChevronRight : ArrowRight;
   const inner = (
     <>

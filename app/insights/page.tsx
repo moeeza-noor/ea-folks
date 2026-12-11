@@ -16,8 +16,8 @@ export default function InsightsPage() {
   const articles = getArticles();
   return (
     <>
-      <PageHero eyebrow="Insights" title="Perspectives on architecture." intro="Notes on enterprise architecture, governance and transformation in banking, telecom and the public sector." />
-      <section className="bg-white pb-24 sm:pb-36" aria-label="Articles">
+      <PageHero eyebrow="Insights" title="Perspectives on architecture." intro="Notes on architecture, governance and transformation." />
+      <section className="bg-white py-16 sm:py-24" aria-label="Articles">
         <Container>
           {articles.some((a) => a.status === "sample") && (
             <p className="mb-8 text-sm text-mute">Preview — the articles below are samples and will be replaced with published EA-Folks content.</p>

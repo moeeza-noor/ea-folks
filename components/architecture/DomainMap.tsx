@@ -53,7 +53,7 @@ export function DomainMap() {
       <div
         role="group"
         aria-label="Architecture domains. Select one to see its role and relationships."
-        className={`rounded-[28px] p-3 transition-colors duration-300 sm:p-4 ${selected === "governance" ? "bg-ink" : "bg-mist"}`}
+        className={`rounded-2xl p-3 transition-colors duration-300 sm:p-4 ${selected === "governance" ? "bg-ink" : "bg-mist"}`}
       >
         <button
           type="button"
@@ -89,7 +89,7 @@ export function DomainMap() {
             <p className="lede mt-4">{sel.summary}</p>
 
             <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-3 text-[0.95rem] text-ink-2 sm:grid-cols-2">
-              {sel.responsibilities.map((r) => (
+              {sel.responsibilities.slice(0, 4).map((r) => (
                 <li key={r} className="flex gap-3">
                   <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                   {r}
@@ -98,7 +98,7 @@ export function DomainMap() {
             </ul>
 
             <div className="mt-8 space-y-2 border-t border-hair pt-6 text-[0.95rem]">
-              {sel.relations.map((r) => (
+              {sel.relations.slice(0, 2).map((r) => (
                 <p key={r.to} className="text-mute">
                   <button type="button" onClick={() => setSelected(r.to)} className="text-left hover:text-ink">
                     {sel.short} <span className="text-ink">{r.verb}</span>{" "}

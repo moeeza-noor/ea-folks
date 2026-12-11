@@ -21,14 +21,14 @@ export async function sendEnquiry(data: ContactInput, meta: { ip: string; userAg
     tls: { minVersion: "TLSv1.2" },
   });
 
-  const to = process.env.CONTACT_TO || "assad.saeed@ea-folks.com";
+  const to = process.env.CONTACT_TO || process.env.SMTP_USER;
   const from = process.env.CONTACT_FROM || `EA-Folks Website <${process.env.SMTP_USER}>`;
 
   const rows: [string, string][] = [
     ["Name", data.name],
     ["Organization", data.organization],
     ["Email", data.email],
-    ["Industry", data.industry],
+    ["Industry", data.industry || "Not specified"],
     ["Area of interest", data.interest],
   ];
 
