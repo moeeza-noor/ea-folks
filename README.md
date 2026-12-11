@@ -82,7 +82,7 @@ Security headers (HSTS, frame-ancestors, nosniff, Referrer-Policy, Permissions-P
 Content is taken only from the material supplied (the brief, the EA-Folks brochure and the founder's LinkedIn profile export). Please confirm:
 
 1. **LinkedIn URL.** The brief says `/in/assad-saeed-77a0122`. The LinkedIn export says `/in/assad-saeed-77a40122`. The site uses the export's version (`lib/site.ts`).
-2. **Founder figures**, taken from the brochure and profile: 25+ years, 100+ engagements in prior roles, 14 years at Oracle. The "$60M+ revenue impact" figure was deliberately **left out** because it can't be substantiated on the site. Add it back in `data/company.ts` if you want it.
+2. **Founder figures**, taken from the brochure and profile: 25+ years, 100+ engagements in prior roles, 14 years at Oracle. A revenue-impact figure was deliberately left out and should stay out.
 3. **Credentials**, taken from the profile: TOGAF® Certification Program, OEAF, OCI 2025 AI Foundations Associate, MBA from Hamdard University.
 4. **Career timeline** (`data/company.ts`), taken from the profile. Bank Alfalah is included because both the brochure and the profile name it.
 5. **Founder portrait.** It was extracted from the brochure at 160×160 px. Supply a higher-resolution photo and replace `public/assets/assad-saeed.jpg`.
