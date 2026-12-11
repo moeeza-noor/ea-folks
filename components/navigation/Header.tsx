@@ -8,8 +8,10 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { nav } from "@/lib/site";
 import { Logo } from "@/components/ui/Logo";
 
-/* Minimal sticky header: transparent at the top, frosted white once scrolled.
-   Enterprise Architecture and Services open a simple dropdown (hover, focus, click; Esc closes). */
+/* Sticky header: transparent over the top of the page (light text over the dark
+   home hero), solid white with a hairline once scrolled or opened.
+   Enterprise Architecture and Services open a dropdown (hover, focus, click; Esc closes).
+   The current section is marked with a brand-blue rule under its link. */
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -44,29 +46,33 @@ export function Header() {
   const leave = () => (timer.current = setTimeout(() => setOpen(null), 120));
   const active = items.find((n) => n.label === open);
   const solid = scrolled || open || mobile;
+  const dark = pathname === "/" && !solid;
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-        solid ? "border-b border-hair bg-white/80 backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent"
+        solid ? "border-b border-hair bg-white" : "border-b border-transparent"
       }`}
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
         Skip to content
       </a>
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 sm:px-10">
-        <Logo />
+        <Logo tone={dark ? "light" : "dark"} />
 
         <nav aria-label="Primary" className="hidden lg:block" onMouseLeave={leave}>
           <ul className="flex items-center gap-7">
             {items.map((item) => {
               const act = pathname.startsWith(item.href);
+              const tone = dark ? (act ? "text-white" : "text-white/70 hover:text-white") : act ? "text-ink" : "text-ink-2/80 hover:text-ink";
               return (
                 <li key={item.label} onMouseEnter={() => (item.children ? enter(item.label) : setOpen(null))} className="flex items-center">
                   <Link
                     href={item.href}
                     aria-current={act ? "page" : undefined}
-                    className={`text-[0.875rem] transition-colors ${act ? "text-ink" : "text-ink-2/80 hover:text-ink"}`}
+                    className={`relative py-1 text-[0.875rem] transition-colors ${tone} ${
+                      act ? "after:absolute after:inset-x-0 after:-bottom-[19px] after:h-[2px] after:bg-brand" : ""
+                    }`}
                   >
                     {item.label}
                   </Link>
@@ -77,7 +83,7 @@ export function Header() {
                       aria-expanded={open === item.label}
                       onClick={() => setOpen(open === item.label ? null : item.label)}
                       onFocus={() => enter(item.label)}
-                      className="ml-0.5 rounded p-0.5 text-mute"
+                      className={`ml-0.5 rounded p-0.5 ${dark ? "text-white/60" : "text-mute"}`}
                     >
                       <ChevronDown aria-hidden className={`h-3.5 w-3.5 transition-transform ${open === item.label ? "rotate-180" : ""}`} />
                     </button>
@@ -96,7 +102,7 @@ export function Header() {
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
                 onMouseEnter={() => enter(active.label)}
-                className="absolute inset-x-0 top-full border-b border-hair bg-white/95 backdrop-blur-xl"
+                className="absolute inset-x-0 top-full border-b border-hair bg-white shadow-[0_24px_48px_-24px_rgba(11,13,18,0.18)]"
               >
                 <div className="mx-auto grid max-w-[1200px] grid-cols-[1fr_2fr] gap-12 px-10 py-10">
                   <div>
@@ -122,12 +128,18 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className="hidden rounded-full bg-ink px-4 py-2 text-[0.875rem] font-medium text-white transition-colors hover:bg-ink/85 sm:inline-flex">
-            Contact us
+          <Link
+            href="/contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            className={`hidden rounded-lg px-4 py-2 text-[0.875rem] font-medium transition-colors active:scale-[0.98] sm:inline-flex ${
+              dark ? "bg-white text-ink hover:bg-white/85" : "bg-ink text-white hover:bg-ink/85"
+            }`}
+          >
+            Request a consultation
           </Link>
           <button
             type="button"
-            className="rounded-full p-2 text-ink lg:hidden"
+            className={`rounded-lg p-2 lg:hidden ${dark ? "text-white" : "text-ink"}`}
             aria-label={mobile ? "Close menu" : "Open menu"}
             aria-expanded={mobile}
             aria-controls="mobile-menu"
@@ -151,14 +163,18 @@ export function Header() {
             <ul>
               {nav.map((item, i) => (
                 <motion.li key={item.label} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * i }} className="border-b border-hair">
-                  <Link href={item.href} className="block py-4 font-display text-2xl font-semibold tracking-tight">
+                  <Link
+                    href={item.href}
+                    aria-current={(item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)) ? "page" : undefined}
+                    className="block py-4 font-display text-2xl font-semibold tracking-tight aria-[current=page]:text-brand"
+                  >
                     {item.label}
                   </Link>
                 </motion.li>
               ))}
             </ul>
-            <Link href="/contact" className="mt-8 flex w-full items-center justify-center rounded-full bg-ink px-5 py-4 font-medium text-white">
-              Discuss your architecture
+            <Link href="/contact" className="mt-8 flex w-full items-center justify-center rounded-lg bg-ink px-5 py-4 font-medium text-white">
+              Request a consultation
             </Link>
           </motion.nav>
         )}

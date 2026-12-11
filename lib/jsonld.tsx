@@ -17,8 +17,7 @@ export const organizationLd = {
       image: `${site.url}/opengraph-image`,
       description: site.description,
       foundingDate: site.founded,
-      email: site.email,
-      telephone: "+923215173534",
+      contactPoint: { "@type": "ContactPoint", contactType: "sales", url: `${site.url}/contact`, availableLanguage: ["English", "Urdu"] },
       address: { "@type": "PostalAddress", addressLocality: site.location.city, addressCountry: site.location.countryCode },
       areaServed: ["PK", "Asia-Pacific"],
       knowsAbout: [

@@ -5,6 +5,7 @@ export type Industry = {
   name: string;
   short: string;
   standard: string;
+  tagline: string;
   intro: string;
   focus: string[];
   challenges: string[];
@@ -20,8 +21,9 @@ export const industries: Industry[] = [
     name: "Banking & Financial Services",
     short: "Banking",
     standard: "BIAN-informed",
+    tagline: "Core, digital channels, data and controls moving in one direction.",
     intro:
-      "Banks operate some of the most interconnected and regulated landscapes of any industry. Architecture keeps core banking, digital channels, data and controls moving in the same direction.",
+      "Banks run some of the most interconnected, regulated landscapes of any industry. Architecture keeps core banking, digital channels, data and controls aligned.",
     focus: [
       "Core banking ecosystem alignment",
       "Digital banking architecture",
@@ -31,20 +33,17 @@ export const industries: Industry[] = [
       "Security and regulatory alignment",
     ],
     challenges: [
-      "Core systems surrounded by years of point-to-point integration",
+      "Core systems wrapped in years of point-to-point integration",
       "Digital channels launched faster than the architecture beneath them",
-      "Customer data duplicated across products and channels",
-      "Regulatory and cyber requirements that must be designed in, not bolted on",
+      "Regulatory and cyber requirements bolted on, not designed in",
     ],
     capabilities: [
       "BIAN-aligned capability and service domain mapping",
       "Core-to-digital integration and API architecture",
       "Customer and product data architecture",
-      "Zero-trust and identity architecture for regulated environments",
     ],
     outcomes: [
-      "A core banking ecosystem that can absorb new products and channels",
-      "Fewer redundant applications and integrations",
+      "A core that absorbs new products and channels",
       "Traceable alignment between regulation, controls and architecture",
     ],
   },
@@ -53,8 +52,9 @@ export const industries: Industry[] = [
     name: "Telecommunications",
     short: "Telecom",
     standard: "TM Forum-informed",
+    tagline: "BSS/OSS, network and IT aligned around new services.",
     intro:
-      "Operators run vast BSS/OSS estates alongside complex networks. Architecture aligns network and IT so new services reach customers without multiplying complexity.",
+      "Operators run vast BSS/OSS estates alongside complex networks. Architecture aligns network and IT so new services launch without multiplying complexity.",
     focus: [
       "BSS and OSS architecture",
       "Enterprise application landscapes",
@@ -66,19 +66,16 @@ export const industries: Industry[] = [
     challenges: [
       "Layered BSS/OSS stacks with overlapping functionality",
       "Network and IT roadmaps planned in isolation",
-      "Fragmented customer view across billing, CRM and care",
       "Long lead times for new products and bundles",
     ],
     capabilities: [
       "TM Forum-informed capability and process alignment",
       "BSS/OSS landscape assessment and rationalization",
-      "Customer experience and journey architecture",
       "Open API and event-driven integration strategy",
     ],
     outcomes: [
       "A simpler, better-integrated BSS/OSS landscape",
-      "Shared planning between network and IT",
-      "Faster, lower-risk product and service launches",
+      "Faster, lower-risk product launches",
     ],
   },
   {
@@ -86,8 +83,9 @@ export const industries: Industry[] = [
     name: "Communications Service Providers",
     short: "CSPs",
     standard: "TM Forum-informed",
+    tagline: "Order, service and customer management connected end to end.",
     intro:
-      "Communications service providers compete on how quickly and reliably they deliver and manage services. Architecture connects order, service and customer management end to end.",
+      "Service providers compete on how quickly and reliably they deliver services. Architecture connects order, service and customer management end to end.",
     focus: [
       "Service delivery architecture",
       "Customer and service management",
@@ -97,20 +95,17 @@ export const industries: Industry[] = [
       "Technology modernization",
     ],
     challenges: [
-      "Order-to-activate journeys that cross many disconnected systems",
+      "Order-to-activate journeys across disconnected systems",
       "Service inventory and customer data out of sync",
       "Legacy operational platforms that are costly to change",
-      "Partner and wholesale integrations built one at a time",
     ],
     capabilities: [
       "End-to-end service delivery architecture",
       "Service and resource inventory alignment",
       "OSS/BSS modernization roadmaps",
-      "Enterprise and partner integration architecture",
     ],
     outcomes: [
-      "Clear, governed order-to-activate architecture",
-      "Consistent service and customer information",
+      "Governed order-to-activate architecture",
       "A modernization path that protects operations",
     ],
   },
@@ -119,8 +114,9 @@ export const industries: Industry[] = [
     name: "Government & Public Sector",
     short: "Government",
     standard: "Whole-of-government",
+    tagline: "Interoperable services, shared platforms and trusted data.",
     intro:
-      "Public institutions must deliver digital services across ministries, departments and agencies. Architecture enables interoperability, shared platforms and trusted data at national scale.",
+      "Public institutions deliver services across ministries and agencies. Architecture enables interoperability, shared platforms and trusted data at national scale.",
     focus: [
       "Government enterprise architecture",
       "Digital public services",
@@ -133,17 +129,14 @@ export const industries: Industry[] = [
       "Departmental systems that cannot exchange information",
       "Citizen data repeated across agencies",
       "Duplicate platforms procured independently",
-      "Long-lived programs that outlast their original design",
     ],
     capabilities: [
       "Whole-of-government reference architecture",
       "Interoperability frameworks and standards",
-      "Shared platform and service catalog design",
       "Data governance and sharing frameworks",
     ],
     outcomes: [
-      "Interoperable services built on shared platforms",
-      "Clear data ownership and trusted information exchange",
+      "Interoperable services on shared platforms",
       "Technology investment coordinated across institutions",
     ],
   },

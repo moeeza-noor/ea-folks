@@ -6,17 +6,17 @@ export const mission =
   "To empower our customers with actionable EA governance and architectural roadmaps with just-enough and just-in-time artifacts.";
 
 export const values = [
-  { title: "Client-Centric Partnership", text: "Building long-term trust through collaborative engagement." },
-  { title: "EA Methodologies", text: "Adhering to global standards like TOGAF, Zachman, TM Forum, BIAN and OEAF." },
-  { title: "Transparency & Integrity", text: "We communicate openly, act with honesty, and ensure every engagement is built on trust." },
-  { title: "Outcomes-Focused Delivery", text: "We focus on delivering measurable, lasting impact that aligns technology with business goals." },
+  { title: "Client-Centric Partnership", text: "Long-term trust through close collaboration." },
+  { title: "EA Methodologies", text: "Grounded in TOGAF, Zachman, TM Forum, BIAN and OEAF." },
+  { title: "Transparency & Integrity", text: "Open communication and honest advice." },
+  { title: "Outcomes-Focused Delivery", text: "Lasting impact that aligns technology with business goals." },
 ];
 
 export const whyEaFolks = [
-  { title: "Decades of cross-industry EA experience", text: "Architecture leadership across banking, telecommunications, government and large enterprises." },
-  { title: "Large digital transformation programs", text: "Experience shaping and governing transformation from design through to production." },
-  { title: "Heavily regulated industries", text: "Banks, telecoms, CSPs and the public sector — where architecture must satisfy regulators as well as users." },
-  { title: "A specialized EA practice", text: "Enterprise Architecture is our focus, not a side line — serving Pakistan and the wider region." },
+  { title: "Decades of cross-industry EA experience", text: "Architecture leadership across banking, telecom and government." },
+  { title: "Large digital transformation programs", text: "Shaping and governing transformation from design to production." },
+  { title: "Heavily regulated industries", text: "Where architecture must satisfy regulators as well as users." },
+  { title: "A specialized EA practice", text: "Enterprise Architecture is our focus, not a side line." },
 ];
 
 export const standards = [
@@ -32,10 +32,10 @@ export const founder = {
   role: "Founder & Chief Enterprise Architect",
   bio: [
     "Assad Saeed founded EA-Folks to give large organizations access to specialist, standards-based Enterprise Architecture advice that is practical enough to act on.",
-    "He brings more than 25 years of cross-sector experience in architecture and IT transformation. Over the last 15 years, in senior Enterprise Architect and Principal Cloud Architect roles at Oracle and as Principal Solution Architect at HP, he contributed to more than 100 consulting engagements for banks, telecommunications operators and government organizations.",
-    "Earlier, he held large-scale IT transformation roles — leading a design-to-production banking transformation as VP at Bank Alfalah, and supporting central bank IT programs as a Regional Manager with Hyundai Information Technology.",
+    "He brings more than 25 years of experience in architecture and IT transformation. As Enterprise Architect and Principal Cloud Architect at Oracle, and Principal Solution Architect at HP, he contributed to more than 100 consulting engagements for banks, telecom operators and government organizations.",
+    "Earlier, he led a design-to-production banking transformation as VP at Bank Alfalah, and supported central bank IT programs with Hyundai Information Technology.",
   ],
-  quote: "No dream is too big and no dreamer is too small.",
+  summary: "25+ years of architecture and IT transformation across banking, telecommunications and government.",
   highlights: [
     { value: "25+", label: "years in architecture and IT transformation" },
     { value: "100+", label: "consulting engagements across banks, telcos & government (prior roles)" },
