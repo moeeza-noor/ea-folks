@@ -62,7 +62,7 @@ export async function POST(req: Request) {
   }
   // Link-stuffed messages are almost always spam.
   if ((data.message.match(/https?:\/\//gi) || []).length > 3) {
-    return json(400, { ok: false, error: "rejected", message: "Please remove links from your message, or email us directly." });
+    return json(400, { ok: false, error: "rejected", message: "Please remove most links from your message and try again." });
   }
 
   if (!mailConfigured()) {
@@ -70,7 +70,7 @@ export async function POST(req: Request) {
     return json(503, {
       ok: false,
       error: "not_configured",
-      message: `Online submission is temporarily unavailable. Please email ${site.email} or call ${site.phoneDisplay}.`,
+      message: "Online enquiries are temporarily unavailable. Please try again a little later.",
     });
   }
 
@@ -82,7 +82,7 @@ export async function POST(req: Request) {
     return json(502, {
       ok: false,
       error: "delivery_failed",
-      message: `We couldn't send your enquiry just now. Please email ${site.email} or call ${site.phoneDisplay}.`,
+      message: "We couldn't send your enquiry just now. Your details are still in the form, so please try again in a few minutes.",
     });
   }
 }

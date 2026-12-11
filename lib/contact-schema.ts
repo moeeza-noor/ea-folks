@@ -27,12 +27,12 @@ export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(100, "Name is too long."),
   organization: z.string().trim().min(2, "Please enter your organization.").max(150, "Organization name is too long."),
   email: z.email("Please enter a valid email address.").trim().max(200),
-  industry: z.enum(industryOptions, { message: "Please select an industry." }),
+  industry: z.enum(industryOptions).optional(), // optional: asked only to route the enquiry
   interest: z.enum(interestOptions, { message: "Please select an area of interest." }),
   message: z
     .string()
     .trim()
-    .min(20, "Please add a little more detail (at least 20 characters).")
+    .min(15, "Please add a little more detail (at least 15 characters).")
     .max(4000, "Please keep the description under 4,000 characters."),
   consent: z.literal(true, { message: "Please confirm we may use these details to respond." }),
   // anti-spam fields

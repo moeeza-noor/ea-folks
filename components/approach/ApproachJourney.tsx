@@ -51,7 +51,7 @@ export function ApproachJourney() {
                 </div>
               ))}
             </dl>
-            <p className="mt-8 rounded-2xl bg-mist px-5 py-4 text-ink-2">{s.value}</p>
+            <p className="mt-8 border-l-2 border-brand pl-5 text-ink">{s.value}</p>
           </div>
         </motion.li>
       ))}
@@ -66,7 +66,7 @@ export function ApproachStrip() {
     <div className="relative">
       <motion.div
         aria-hidden
-        className="absolute left-0 right-0 top-[7px] hidden h-px origin-left bg-gradient-to-r from-accent via-accent/50 to-transparent lg:block"
+        className="absolute left-0 right-0 top-[6px] hidden h-px origin-left bg-brand/40 lg:block"
         initial={reduce ? false : { scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true, amount: 0.6 }}
@@ -81,8 +81,8 @@ export function ApproachStrip() {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.8, delay: reduce ? 0 : 0.15 * i, ease }}
           >
-            <span aria-hidden className="block h-[15px] w-[15px] rounded-full border-[3px] border-white bg-accent shadow-[0_0_0_1px_rgba(26,111,224,0.35)]" />
-            <p className="mt-6 text-sm text-mute">{s.number}</p>
+            <span aria-hidden className="ml-[2px] block h-3 w-3 rotate-45 bg-brand" />
+            <p className="mt-6 text-sm tabular-nums text-brand">{s.number}</p>
             <h3 className="mt-1 font-display text-2xl font-semibold tracking-tight">{s.name}</h3>
             <p className="mt-3 text-[0.95rem] leading-relaxed text-ink-2">{s.summary}</p>
           </motion.li>

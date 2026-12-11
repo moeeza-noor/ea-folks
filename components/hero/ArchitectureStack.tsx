@@ -45,7 +45,7 @@ const plane = (i: number) => {
 const ease = [0.16, 1, 0.3, 1] as const;
 const STEP = 0.16; // seconds between layers lighting up
 
-export function ArchitectureStack() {
+export function ArchitectureStack({ compact = false }: { compact?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const reduce = useReducedMotion();
@@ -73,8 +73,14 @@ export function ArchitectureStack() {
   const d = active.path.map((n, i) => pt(i, layerNodes[i][n])).map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
 
   return (
-    <div ref={ref} className="grid items-center gap-8 lg:grid-cols-[300px_1fr] lg:gap-4">
+    <div ref={ref} className={compact ? "relative" : "grid items-center gap-8 lg:grid-cols-[300px_1fr] lg:gap-4"}>
+      {compact && (
+        <p className="absolute left-0 top-0 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-white/40">
+          Trace · <span className="text-mint">{active.name}</span>
+        </p>
+      )}
       {/* Legend */}
+      {!compact && (
       <div className="order-2 lg:order-1" aria-live="polite">
         <AnimatePresence mode="wait">
           <motion.p
@@ -106,6 +112,8 @@ export function ArchitectureStack() {
           ))}
         </ol>
       </div>
+
+      )}
 
       {/* Stack */}
       <svg viewBox={`0 0 ${VB_W} ${VB_H}`} className="order-1 mx-auto h-auto w-full max-w-[620px] lg:order-2" role="img" aria-label="Seven stacked enterprise architecture layers, from strategy to security and governance, connected so each objective can be traced to the systems and controls that realize it.">

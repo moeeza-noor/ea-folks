@@ -1,21 +1,28 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { nav, site } from "@/lib/site";
 import { services } from "@/data/services";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
-import { LinkedInIcon } from "@/components/ui/LinkedInIcon";
 
+/* Footer: brand line, navigation and the enquiry form as the single point of contact.
+   Deliberately carries no personal phone numbers or email addresses. */
 export function Footer() {
   return (
     <footer className="bg-white text-sm">
-      <Container className="grid gap-12 border-t border-hair py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
+      <Container className="grid gap-12 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="max-w-sm">
           <Logo />
-          <p className="mt-4 max-w-xs leading-relaxed text-mute">Enterprise Architecture consulting for banks, telcos, CSPs and government.</p>
+          <p className="mt-5 leading-relaxed text-mute">
+            Specialist Enterprise Architecture and IT transformation consulting for banks, telecom operators, service providers and government.
+          </p>
+          <Link href="/contact" className="group mt-6 inline-flex items-center gap-2 font-medium text-ink hover:text-brand">
+            Send us an enquiry <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
         <nav aria-label="Services">
-          <p className="font-medium text-ink">Services</p>
-          <ul className="mt-4 space-y-2.5 text-mute">
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink">Services</p>
+          <ul className="mt-5 space-y-2.5 text-mute">
             {services.map((s) => (
               <li key={s.id}>
                 <Link href={`/services#${s.id}`} className="hover:text-ink">
@@ -26,8 +33,8 @@ export function Footer() {
           </ul>
         </nav>
         <nav aria-label="Company">
-          <p className="font-medium text-ink">Company</p>
-          <ul className="mt-4 space-y-2.5 text-mute">
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink">Company</p>
+          <ul className="mt-5 space-y-2.5 text-mute">
             {nav.slice(1).map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="hover:text-ink">
@@ -37,31 +44,16 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <div>
-          <p className="font-medium text-ink">Contact</p>
-          <address className="mt-4 space-y-2.5 not-italic text-mute">
-            <a href={`mailto:${site.email}`} className="block break-all hover:text-ink">
-              {site.email}
-            </a>
-            <a href={site.phoneHref} className="block hover:text-ink">
-              {site.phoneDisplay}
-            </a>
-            <p>
-              {site.location.city}, {site.location.country}
-            </p>
-            <a href={site.founder.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 pt-1 hover:text-ink">
-              <LinkedInIcon className="h-4 w-4" /> LinkedIn
-            </a>
-          </address>
-        </div>
       </Container>
-      <Container className="flex flex-col gap-2 border-t border-hair py-6 text-xs text-mute sm:flex-row sm:justify-between">
+      <Container>
+        <div className="flex flex-col gap-2 border-t border-hair py-6 text-xs text-mute sm:flex-row sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {site.name}. All rights reserved.
+          © {new Date().getFullYear()} {site.name} · {site.location.city}, {site.location.country}
         </p>
         <Link href="/privacy" className="hover:text-ink">
-          Privacy
+          Privacy notice
         </Link>
+        </div>
       </Container>
     </footer>
   );
