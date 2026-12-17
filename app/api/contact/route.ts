@@ -33,7 +33,7 @@ export async function POST(req: Request) {
 
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
   if (rateLimited(ip)) {
-    return json(429, { ok: false, error: "rate_limited", message: "Too many submissions. Please try again later or email us directly." });
+    return json(429, { ok: false, error: "rate_limited", message: "Too many submissions. Please wait a few minutes and try again." });
   }
 
   const len = Number(req.headers.get("content-length") || 0);
