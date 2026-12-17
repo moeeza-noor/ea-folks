@@ -21,9 +21,9 @@ export default function PrivacyPage() {
             <p>We use these details only to respond to your enquiry and to discuss a potential engagement. We do not sell or share them with third parties for marketing.</p>
             <h2>How it is transmitted and stored</h2>
             <p>
-              Submissions are sent over HTTPS and delivered to our corporate mailbox over a TLS-encrypted connection. The website does not
-              store submissions in a database. Emails are retained in our corporate mailbox only as long as needed for the enquiry and any
-              resulting engagement.
+              Submissions are sent over HTTPS and recorded in a private enquiries log (a Google Sheet hosted by Google, which only EA-Folks can access), and may
+              also be delivered to our corporate mailbox over a TLS-encrypted connection. The website itself does not store submissions. We keep
+              enquiries only as long as needed for the enquiry and any resulting engagement.
             </p>
             <h2>Cookies and analytics</h2>
             <p>This website does not use advertising or tracking cookies.</p>

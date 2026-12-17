@@ -37,7 +37,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               ))}
             </ol>
             <p className="mt-8 max-w-sm text-sm leading-relaxed text-mute">
-              Your enquiry is sent over an encrypted connection and used only to respond to you. It is not stored on this website or shared.
+              Your enquiry is sent over an encrypted connection to a private enquiries log, and used only to respond to you. It is never shared.
             </p>
           </div>
           <ContactForm defaultInterest={interest} />

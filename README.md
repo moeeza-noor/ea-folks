@@ -31,15 +31,26 @@ Add an object to `articles` in `data/insights.ts` with `status: "published"`. Pu
 
 ## Contact form and email
 
+### Where enquiries go
+Each enquiry is saved as a new row in the **"EA-Folks enquiries" Google Sheet**, and is also emailed if SMTP is configured. At least one must be set up; success is shown only if at least one accepted the enquiry.
+
+**Google Sheet setup (once):**
+1. Open the sheet → *Extensions → Apps Script*. Paste in `integrations/google-sheets/Code.gs` and save.
+2. *Project Settings → Script Properties*: add `WEBHOOK_SECRET` with a long random value.
+3. *Deploy → New deployment → Web app*, execute as **Me**, access **Anyone**. Authorize and copy the `/exec` URL.
+4. In Vercel, set `SHEETS_WEBHOOK_URL` (that URL) and `SHEETS_WEBHOOK_SECRET` (the same random value), then redeploy.
+
+The script writes a header row on the first enquiry, stores text starting with `=`, `+`, `-` or `@` as plain text (no formula injection), and rejects requests without the secret. The sheet stays private.
+
 `POST /api/contact` does the following:
 - validates the submission on the server with the same Zod schema the browser uses
 - runs spam checks: a honeypot field, a minimum fill time, a per-IP rate limit (5 per 10 minutes) and a cap on links in the message
 - rejects posts that come from another origin
-- sends the enquiry to `CONTACT_TO` over SMTP with TLS, with Reply-To set to the visitor's address
+- saves the enquiry to the Google Sheet and/or sends it to `CONTACT_TO` over SMTP with TLS, with Reply-To set to the visitor's address
 
 TLS is mandatory. Port 465 uses implicit TLS. Port 587 uses STARTTLS with `requireTLS`, so a connection can never fall back to plaintext. The minimum version is TLS 1.2.
 
-**If SMTP isn't configured, the form never pretends a message was sent.** The API returns 503 and the form shows an honest "temporarily unavailable" message, keeping what the visitor typed.
+**If neither the sheet nor SMTP is configured, the form never pretends a message was sent.** The API returns 503 and the form shows an honest "temporarily unavailable" message, keeping what the visitor typed.
 
 **Privacy:** the site publishes no phone numbers or email addresses. The enquiry form is the only contact route, and the delivery address lives only in server-side environment variables (`CONTACT_TO`, falling back to `SMTP_USER`).
 
@@ -48,6 +59,8 @@ Environment variables (see `.env.example`):
 | Variable | Example |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://ea-folks.com` |
+| `SHEETS_WEBHOOK_URL` | The Apps Script web app URL ending in `/exec` |
+| `SHEETS_WEBHOOK_SECRET` | A long random value, identical to the script's `WEBHOOK_SECRET` |
 | `SMTP_HOST` | Your mail provider's SMTP host, e.g. `smtp.gmail.com` (Google Workspace), `smtp.office365.com` (Microsoft 365), `smtppro.zoho.com` (Zoho) |
 | `SMTP_PORT` / `SMTP_SECURE` | `465` / `true` (or `587` / `false`) |
 | `SMTP_USER` / `SMTP_PASS` | `<mailbox>@ea-folks.com` / an **app password** (not the normal login password) |
