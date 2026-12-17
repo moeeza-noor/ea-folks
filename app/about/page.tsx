@@ -21,41 +21,40 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About EA-Folks"
         title="Deep expertise. Practical perspective."
-        intro="A specialist Enterprise Architecture firm, founded in Islamabad in 2025, serving banks, telecom operators, service providers and government."
+        intro="A specialist Enterprise Architecture firm, founded in 2025, serving banks, telecom operators, service providers and government."
       />
 
-      <section className="bg-white pb-24 sm:pb-36" aria-labelledby="mission-title">
+      <section className="bg-white py-20 sm:py-28" aria-labelledby="mission-title">
         <Container>
-          <div className="card p-10 sm:p-16">
-            <p id="mission-title" className="kicker">
-              Our mission
-            </p>
-            <p className="mt-6 max-w-4xl font-display text-[1.9rem] font-medium leading-[1.2] tracking-tight sm:text-[2.6rem]">{mission}</p>
-          </div>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <p id="mission-title" className="kicker">
+            Our mission
+          </p>
+          <p className="mt-8 max-w-5xl font-display text-[1.9rem] font-medium leading-[1.18] tracking-[-0.03em] sm:text-[2.8rem]">{mission}</p>
+          <ul className="mt-16 grid border-t border-hair sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
-              <Reveal as="li" key={v.title} delay={i * 0.05} className="card p-8">
-                <p className="font-display text-xl font-semibold tracking-tight">{v.title}</p>
-                <p className="mt-3 leading-relaxed text-mute">{v.text}</p>
+              <Reveal as="li" key={v.title} delay={i * 0.05} className={`py-8 lg:pr-8 ${i > 0 ? "lg:border-l lg:border-hair lg:pl-8" : ""}`}>
+                <p className="text-sm tabular-nums text-brand">0{i + 1}</p>
+                <p className="mt-3 font-display text-lg font-semibold tracking-tight">{v.title}</p>
+                <p className="mt-2 leading-relaxed text-mute">{v.text}</p>
               </Reveal>
             ))}
           </ul>
         </Container>
       </section>
 
-      <section id="founder" className="bg-white py-24 sm:py-36" aria-labelledby="founder-title">
+      <section id="founder" className="border-t border-hair bg-white py-24 sm:py-32" aria-labelledby="founder-title">
         <Container>
-          <SectionHeading id="founder-title" kicker="Founder" title="Assad Saeed" intro="Founder & Chief Enterprise Architect" />
+          <SectionHeading id="founder-title" kicker="Founder" title="Led by a practicing enterprise architect." />
           <div className="mt-14">
             <FounderProfile detailed />
           </div>
         </Container>
       </section>
 
-      <section className="bg-white py-24 sm:py-36" aria-labelledby="why-title">
+      <section className="border-t border-hair bg-white py-24 sm:py-32" aria-labelledby="why-title">
         <Container>
           <SectionHeading id="why-title" kicker="Why EA-Folks" title="Specialists in the work between strategy and systems." />
-          <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {whyEaFolks.map((w) => (
               <li key={w.title} className="border-t border-hair pt-6">
                 <p className="font-display text-xl font-semibold leading-snug tracking-tight">{w.title}</p>
@@ -66,7 +65,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-24 sm:py-36" aria-labelledby="std-title">
+      <section className="border-t border-hair bg-white py-24 sm:py-32" aria-labelledby="std-title">
         <Container>
           <SectionHeading id="std-title" kicker="Methodologies" title="Grounded in global standards." />
           <div className="mt-14">

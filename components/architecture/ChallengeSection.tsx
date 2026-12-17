@@ -11,17 +11,16 @@ const challenges = [
 
 export function ChallengeSection() {
   return (
-    <section className="bg-white py-24 sm:py-36" aria-labelledby="challenge-title">
+    <section className="bg-white py-24 sm:py-32" aria-labelledby="challenge-title">
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <p className="kicker">The challenge</p>
-            <h2 id="challenge-title" className="display-lg mt-3">
+            <h2 id="challenge-title" className="display-lg mt-6">
               Enterprises don’t lack technology. They lack <span className="gradient-text">alignment.</span>
             </h2>
             <p className="lede mt-6">
-              Each decision made sense locally. Together, they made the enterprise harder to change. Enterprise Architecture gives every
-              decision a shared structure to align to.
+              Every decision made sense locally. Together, they made the enterprise harder to change.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
@@ -29,10 +28,11 @@ export function ChallengeSection() {
           </Reveal>
         </div>
 
-        <ul className="mt-20 grid gap-10 border-t border-hair pt-12 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-20 grid border-t border-hair sm:grid-cols-2 lg:grid-cols-4">
           {challenges.map((c, i) => (
-            <Reveal as="li" key={c.t} delay={i * 0.06}>
-              <p className="font-display text-lg font-semibold tracking-tight">{c.t}</p>
+            <Reveal as="li" key={c.t} delay={i * 0.06} className={`py-8 lg:pr-8 ${i > 0 ? "border-hair max-sm:border-t lg:border-l lg:pl-8" : ""}`}>
+              <p className="text-sm tabular-nums text-brand">0{i + 1}</p>
+              <p className="mt-3 font-display text-lg font-semibold tracking-tight">{c.t}</p>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-mute">{c.d}</p>
             </Reveal>
           ))}

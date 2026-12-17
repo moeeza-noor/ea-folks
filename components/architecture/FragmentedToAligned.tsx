@@ -52,7 +52,7 @@ export function FragmentedToAligned() {
         <p className="text-sm text-mute" aria-live="polite">
           {aligned ? "Aligned" : "Fragmented"}
         </p>
-        <div role="group" aria-label="Landscape state" className="inline-flex rounded-full bg-white p-1 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+        <div role="group" aria-label="Landscape state" className="inline-flex rounded-lg bg-white p-1 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
           {[
             { v: false, l: "Before" },
             { v: true, l: "After" },
@@ -62,7 +62,7 @@ export function FragmentedToAligned() {
               type="button"
               aria-pressed={aligned === o.v}
               onClick={() => (setTouched(true), setAligned(o.v))}
-              className={`rounded-full px-4 py-1.5 transition-colors ${aligned === o.v ? "bg-ink text-white" : "text-mute hover:text-ink"}`}
+              className={`rounded-md px-4 py-1.5 transition-colors ${aligned === o.v ? "bg-ink text-white" : "text-mute hover:text-ink"}`}
             >
               {o.l}
             </button>

@@ -19,20 +19,20 @@ export default function ApproachPage() {
       <PageHero
         eyebrow="Our approach"
         title="From assessment to transformation."
-        intro="A connected journey from understanding the enterprise to governing how it evolves — tailored to each organization, never a fixed recipe."
+        intro="Five connected stages, tailored to each organization."
       />
-      <section className="bg-white pb-24 sm:pb-36" aria-label="Stages">
+      <section className="bg-white py-20 sm:py-28" aria-label="Stages">
         <Container>
           <ApproachJourney />
         </Container>
       </section>
-      <section className="bg-white py-24 sm:py-36" aria-labelledby="principles-title">
+      <section className="bg-mist py-24 sm:py-32" aria-labelledby="principles-title">
         <Container>
           <SectionHeading id="principles-title" kicker="How we engage" title="Principles behind every engagement." />
-          <ul className="mt-14 grid gap-3 md:grid-cols-3">
+          <ul className="mt-14 grid border-t border-ink/15 md:grid-cols-3">
             {engagementPrinciples.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 0.06} className="card p-8 sm:p-10">
-                <h3 className="font-display text-2xl font-semibold tracking-tight">{p.title}</h3>
+              <Reveal as="li" key={p.title} delay={i * 0.06} className={`py-8 md:pr-8 ${i > 0 ? "border-t border-ink/15 md:border-l md:border-t-0 md:pl-8" : ""}`}>
+                <h3 className="font-display text-xl font-semibold tracking-tight">{p.title}</h3>
                 <p className="mt-4 leading-relaxed text-ink-2">{p.text}</p>
               </Reveal>
             ))}

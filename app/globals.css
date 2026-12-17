@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────
-   EA-Folks — visual system v2
-   Quiet, product-grade: white space, large type, soft surfaces,
-   one accent. Dark is reserved for the hero canvas and the close.
+   EA-Folks — visual system v3
+   Editorial and architectural: large type on a strict grid,
+   hairline structure instead of boxes, one blue accent, small
+   radii. Dark is reserved for the hero and the closing call.
    ────────────────────────────────────────────────────────────── */
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
@@ -47,15 +48,21 @@
 }
 
 @layer components {
-  .display-xl { @apply font-display font-semibold tracking-[-0.045em] leading-[0.98] text-[3rem] sm:text-[4.5rem] lg:text-[6rem]; }
-  .display-lg { @apply font-display font-semibold tracking-[-0.04em] leading-[1.02] text-[2.4rem] sm:text-[3.4rem] lg:text-[4.2rem]; }
-  .display-md { @apply font-display font-semibold tracking-[-0.035em] leading-[1.05] text-[2rem] sm:text-[2.6rem] lg:text-[3.1rem]; }
+  .display-xl { @apply font-display font-semibold tracking-[-0.045em] leading-[1] text-[2.6rem] sm:text-[4rem] lg:text-[5.2rem]; }
+  .display-lg { @apply font-display font-semibold tracking-[-0.04em] leading-[1.04] text-[2.2rem] sm:text-[3rem] lg:text-[3.6rem]; }
+  .display-md { @apply font-display font-semibold tracking-[-0.035em] leading-[1.08] text-[1.8rem] sm:text-[2.3rem] lg:text-[2.7rem]; }
   .lede { @apply text-lg leading-relaxed text-ink-2 sm:text-xl; }
-  .kicker { @apply text-sm font-medium text-accent; }
-  .card { @apply rounded-[28px] bg-mist; }
-  .gradient-text {
-    background: linear-gradient(100deg, #055c9d 0%, #1a6fe0 45%, #48a6ff 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* Eyebrow: small caps label with a short rule — the system's section marker */
+  .kicker { @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-brand; }
+  .kicker::before { content: ""; @apply block h-px w-6 bg-current; }
+  .card { @apply rounded-2xl bg-mist; }
+  .gradient-text { color: var(--color-brand); } /* kept name; solid brand blue, no gradient */
+  /* Faint architectural grid used behind the dark hero */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
   }
   .prose-ea p { @apply mb-6 text-[1.08rem] leading-[1.8] text-ink-2; }
   .prose-ea h2 { @apply mt-14 mb-4 text-[1.7rem] font-semibold text-ink; }
@@ -71,6 +78,10 @@
 .animate-rise-2 { animation: rise 1s var(--ease-out-expo) 0.12s both; }
 .animate-rise-3 { animation: rise 1s var(--ease-out-expo) 0.24s both; }
 
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee var(--marquee-duration, 80s) linear infinite; }
+.marquee-track[data-paused="true"] { animation-play-state: paused; }
+
 @keyframes dash-flow { to { stroke-dashoffset: -24; } }
 .dash-flow { stroke-dasharray: 4 8; animation: dash-flow 1.6s linear infinite; }
 
@@ -78,3 +89,10 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+/* Carousel progress: the active indicator fills over the slide interval;
+   the slide advances when the fill completes, so pausing the animation
+   pauses the carousel. */
+@keyframes fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.progress-fill { transform-origin: left; animation: fill-x var(--slide-ms, 6500ms) linear both; }
+.progress-fill[data-paused="true"] { animation-play-state: paused; }
